@@ -7235,7 +7235,7 @@ hooksCmd.command('verify')
     // Check 3: Hook command execution
     try {
       const { execSync } = require('child_process');
-      execSync('npx ruvector hooks stats', { stdio: 'pipe', timeout: 5000 });
+      execSync(`"${process.execPath}" "${__filename}" hooks stats`, { stdio: 'pipe', timeout: 20000 });
       checks.push({ name: 'Command execution', status: 'pass', detail: 'Hooks commands work' });
     } catch (e) {
       checks.push({ name: 'Command execution', status: 'fail', detail: 'Commands failed to execute' });
